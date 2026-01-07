@@ -35,7 +35,7 @@ namespace SportsAPP.Controllers
                 .OrderByDescending(g => g.CreatedAt)
                 .ToListAsync();
 
-            // Separate groups into two lists: user's groups and available groups
+            // Separare in 2 liste: userGroups si availableGroups
             var userGroups = allGroups
                 .Where(g => g.Members.Any(m => m.UserId == currentUserId && m.Status == MemberStatus.Approved))
                 .ToList();
@@ -79,7 +79,7 @@ namespace SportsAPP.Controllers
             ViewBag.HasPendingRequest = membership != null && membership.Status == MemberStatus.Pending;
             ViewBag.CurrentUserId = currentUserId;
 
-            // Sort messages by date
+            // Sortare mesaje dupa data
             if (group.Messages != null)
             {
                 group.Messages = group.Messages.OrderBy(m => m.SentAt).ToList();
@@ -105,7 +105,7 @@ namespace SportsAPP.Controllers
                 group.ModeratorId = currentUserId;
                 group.CreatedAt = DateTime.Now;
 
-                // Upload group image if provided
+                // Uploadare imagine grup
                 if (imageFile != null && imageFile.Length > 0)
                 {
                     var uploadsFolder = Path.Combine(_env.WebRootPath, "uploads", "groups");
@@ -125,11 +125,11 @@ namespace SportsAPP.Controllers
                     group.ImagePath = $"/uploads/groups/{fileName}";
                 }
 
-                // Save group first to get the ID
+                // Salvare grup sa iau id-ul
                 db.Groups.Add(group);
                 await db.SaveChangesAsync();
 
-                // Now add moderator as approved member with the correct GroupId
+                // Adaugare moderator ca membru aprobat
                 var moderatorMember = new GroupMember
                 {
                     GroupId = group.Id,
@@ -157,7 +157,7 @@ namespace SportsAPP.Controllers
         {
             var currentUserId = _userManager.GetUserId(User)!;
 
-            // Check if already a member or has pending request
+            // Verificare daca exista deja membru sau are o cerere in asteptare
             var existingMember = await db.GroupMembers
                 .FirstOrDefaultAsync(m => m.GroupId == id && m.UserId == currentUserId);
 

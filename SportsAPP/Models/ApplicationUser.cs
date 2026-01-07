@@ -21,8 +21,7 @@ namespace SportsAPP.Models
         public string? ProfileDescription { get; set; }
 
         // Calea catre imaginea de profil
-        // Note: Validation for profile image is handled in controller logic
-        // to allow editing other fields without re-uploading the image
+        // Validarea in controller
         public string? ProfileImagePath { get; set; }
 
         // Public sau privat
@@ -40,19 +39,19 @@ namespace SportsAPP.Models
         public virtual ICollection<Comment> Comments { get; set; } = [];
 
         // Follow relationships
-        // People following this user (this user's followers)
+        // Oameni care dau follow
         public virtual ICollection<Follow> Followers { get; set; } = [];
         
-        // People this user follows (this user is following them)
+        // Oamenii pe care ii urmareste
         public virtual ICollection<Follow> Following { get; set; } = [];
 
-        // Follow requests sent by this user
+        // Follow requests de la user
         public virtual ICollection<FollowRequest> SentFollowRequests { get; set; } = [];
         
-        // Follow requests received by this user
+        // Follow requests primite de user
         public virtual ICollection<FollowRequest> ReceivedFollowRequests { get; set; } = [];
 
-        // Computed properties for counts
+        // Countere
         [NotMapped]
         public int FollowersCount => Followers?.Count ?? 0;
 

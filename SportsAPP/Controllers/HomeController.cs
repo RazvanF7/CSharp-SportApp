@@ -15,7 +15,7 @@ namespace SportsAPP.Controllers
 
         public IActionResult Index()
         {
-            // Redirect to Posts feed as homepage
+            // Redirectionare 
             return RedirectToAction("Index", "Posts");
         }
 

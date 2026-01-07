@@ -35,7 +35,7 @@ namespace SportsAPP.Controllers
 
             var currentUserId = _userManager.GetUserId(User)!;
 
-            // Check if user is an approved member
+            // Verificare daca user este membru aprobat
             var membership = await db.GroupMembers
                 .FirstOrDefaultAsync(m => m.GroupId == groupId && 
                                          m.UserId == currentUserId && 
@@ -141,7 +141,7 @@ namespace SportsAPP.Controllers
 
             var currentUserId = _userManager.GetUserId(User);
             
-            // Allow deletion if user owns message OR is moderator
+            // Verificare daca user este moderator sau proprietar
             var isModerator = message.Group!.ModeratorId == currentUserId;
             var isOwner = message.UserId == currentUserId;
 

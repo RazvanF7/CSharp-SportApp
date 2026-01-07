@@ -121,7 +121,7 @@ namespace SportsAPP.Controllers
 
             if (ModelState.IsValid)
             {
-                // Check content moderation for edited content
+                // Check content moderation (editat)
                 var moderationResult = await _moderationService.ModerateAsync(comment.Content ?? "");
                 
                 if (!moderationResult.IsApproved)

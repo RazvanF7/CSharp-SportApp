@@ -8,10 +8,10 @@ namespace SportsAPP.Models
         public int Id { get; set; }
 
         [Required]
-        public string FollowerId { get; set; }  // Who is following
+        public string FollowerId { get; set; }  // Cine urmareste
 
         [Required]
-        public string FollowingId { get; set; }  // Who is being followed
+        public string FollowingId { get; set; }  // Cine este urmarit
 
         public DateTime FollowedAt { get; set; }
 

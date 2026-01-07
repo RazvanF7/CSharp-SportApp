@@ -8,10 +8,10 @@ namespace SportsAPP.Models
         public int Id { get; set; }
 
         [Required]
-        public string SenderId { get; set; }  // Who sent the request
+        public string SenderId { get; set; }  // Cine a trimis
 
         [Required]
-        public string ReceiverId { get; set; }  // Who receives the request
+        public string ReceiverId { get; set; }  // Cine primeste
 
         public DateTime RequestedAt { get; set; }
 

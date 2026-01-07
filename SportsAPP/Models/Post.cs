@@ -28,7 +28,7 @@ namespace SportsAPP.Models
         [Required(ErrorMessage = "Tipul de media este obligatoriu")]
         public MediaType MediaType { get; set; } = MediaType.Text;
 
-        // Calea catre fisierul media (pentru imagini sau videoclipuri)
+        // Calea catre fisierul media pentru imagini sau videoclipuri
         public string? MediaPath { get; set; }
 
         public DateTime Date { get; set; }

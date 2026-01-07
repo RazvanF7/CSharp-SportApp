@@ -17,7 +17,7 @@ namespace SportsAPP.Models
 
         public string? ImagePath { get; set; }
 
-        // ModeratorId is set by controller, not by form
+        // ModeratorId setat de controller
         public string? ModeratorId { get; set; } = string.Empty;
 
         public DateTime CreatedAt { get; set; }

@@ -9,7 +9,7 @@ namespace SportsAPP.Services
         private readonly IConfiguration _configuration;
         private readonly ILogger<ContentModerationService> _logger;
 
-        // Multilingual profanity lists
+        
         private static readonly HashSet<string> BannedWordsRomanian = new(StringComparer.OrdinalIgnoreCase)
         {
             "prost", "idiot", "prostule", "pula", "muie", "cacat", "nenorocit", 
@@ -26,11 +26,11 @@ namespace SportsAPP.Services
 
         private static readonly HashSet<string> BannedWordsOther = new(StringComparer.OrdinalIgnoreCase)
         {
-            // Spanish
+            
             "puta", "mierda", "joder", "cabrón", "pendejo", "culero",
-            // French
+            
             "merde", "putain", "connard", "salope",
-            // German
+            
             "scheiße", "arschloch", "fotze", "hurensohn"
         };
 
@@ -56,14 +56,14 @@ namespace SportsAPP.Services
                 };
             }
 
-            // Level 1: Local profanity filter (fast)
+            //Local
             var localResult = CheckLocalFilter(content);
             if (!localResult.IsApproved)
             {
                 return localResult;
             }
 
-            // Level 2: AI Analysis (if enabled and requested)
+            //AI
             if (maxLevel >= ModerationLevel.AIAnalysis && _groqClient != null)
             {
                 var aiEnabled = _configuration.GetValue<bool>("GroqApi:Enabled", false);
@@ -80,7 +80,7 @@ namespace SportsAPP.Services
                     catch (Exception ex)
                     {
                         _logger.LogWarning(ex, "AI moderation failed, falling back to local filter only");
-                        // Continue if AI fails - graceful degradation
+                        
                     }
                 }
             }
@@ -97,10 +97,10 @@ namespace SportsAPP.Services
         {
             var contentLower = content.ToLower();
             
-            // Remove common evasion techniques
+            
             var normalized = Regex.Replace(contentLower, @"[*_\-\s]+", "");
             
-            // Check Romanian words
+           
             foreach (var word in BannedWordsRomanian)
             {
                 if (contentLower.Contains(word) || normalized.Contains(word.ToLower()))
@@ -115,7 +115,7 @@ namespace SportsAPP.Services
                 }
             }
 
-            // Check English words
+            
             foreach (var word in BannedWordsEnglish)
             {
                 if (contentLower.Contains(word) || normalized.Contains(word.ToLower()))
@@ -130,7 +130,7 @@ namespace SportsAPP.Services
                 }
             }
 
-            // Check other languages
+            
             foreach (var word in BannedWordsOther)
             {
                 if (contentLower.Contains(word) || normalized.Contains(word.ToLower()))

@@ -28,7 +28,7 @@ namespace SportsAPP.Controllers
         {
             var currentUserId = _userManager.GetUserId(User);
 
-            // Check if user already liked this post
+            // Verificare daca exista deja like
             var existingLike = await db.Likes
                 .FirstOrDefaultAsync(l => l.PostId == postId && l.UserId == currentUserId);
 

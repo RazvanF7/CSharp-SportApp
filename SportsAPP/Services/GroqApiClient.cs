@@ -65,7 +65,7 @@ namespace SportsAPP.Services
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error calling Groq API");
-                // Graceful degradation: if AI fails, allow content through
+                
                 return "APPROVED";
             }
         }

@@ -38,7 +38,7 @@ namespace SportsAPP.Services
                     return false; // Limit exceeded
                 }
 
-                // Increment counter
+                
                 currentCount++;
                 var cacheOptions = new MemoryCacheEntryOptions
                 {

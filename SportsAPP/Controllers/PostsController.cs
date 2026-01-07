@@ -31,14 +31,14 @@ namespace SportsAPP.Controllers
         }
 
         // GET: Posts
-        // Feed personalizat - postările de la persoanele urmarite + propriile postări
+        // Feed personalizat postarile de la persoanele urmarite + propriile postări
         public async Task<IActionResult> Index()
         {
             var currentUserId = _userManager.GetUserId(User);
 
             if (currentUserId == null)
             {
-                // If user is not authenticated, show only posts from public accounts
+                // Daca userul nu e autentificat, arata doar postarile de la conturi publice
                 var allPosts = await db.Posts
                     .Include(p => p.User)
                     .Include(p => p.Comments)
@@ -50,28 +50,25 @@ namespace SportsAPP.Controllers
                 return View(allPosts);
             }
 
-            // Get IDs of users that current user is following
+            // Ia id-urile userilor pe care le urmeaza userul curent
             var followingIds = await db.Follows
                 .Where(f => f.FollowerId == currentUserId)
                 .Select(f => f.FollowingId)
                 .ToListAsync();
 
-            // Get posts with privacy filtering:
-            // 1. Own posts (always visible)
-            // 2. Posts from followed users (regardless of privacy setting)
-            // 3. Posts from public accounts that the user doesn't follow
+            // Ia toate postarile cu filtrare
             var posts = await db.Posts
                 .Include(p => p.User)
                 .Include(p => p.Comments)
                 .Include(p => p.Likes)
                 .Where(p => 
-                    p.UserId == currentUserId || // Own posts
-                    followingIds.Contains(p.UserId!) || // Posts from followed users
-                    p.User!.IsPublic) // Posts from public accounts
+                    p.UserId == currentUserId || // Postarile userului
+                    followingIds.Contains(p.UserId!) || // Postari de la urmariti
+                    p.User!.IsPublic) // Postari de la conturi publice
                 .OrderByDescending(p => p.Date)
                 .ToListAsync();
 
-            // Pass info to view for empty state message
+            // Trimite info la view pentru mesajul de starea goala
             ViewBag.IsFollowingAnyone = followingIds.Any();
             ViewBag.HasOwnPosts = posts.Any(p => p.UserId == currentUserId);
 
@@ -101,15 +98,10 @@ namespace SportsAPP.Controllers
 
             var currentUserId = _userManager.GetUserId(User);
 
-            // Privacy check: if the post author has a private account
+            // Verificare daca postarea e publica sau privata
             if (!post.User!.IsPublic)
             {
-                // Allow if:
-                // 1. Not authenticated -> redirect to login
-                // 2. Owner can always see their own posts
-                // 3. Followers can see posts
-                // 4. Admins can see all posts
-
+                // Daca userul nu e autentificat, arata doar postarile de la conturi publice
                 if (currentUserId == null)
                 {
                     TempData["message"] = "Trebuie să fii autentificat pentru a vedea această postare.";
@@ -119,7 +111,7 @@ namespace SportsAPP.Controllers
 
                 if (post.UserId != currentUserId && !User.IsInRole("Admin"))
                 {
-                    // Check if current user follows the post author
+                    // Verificare daca userul urmareste autorul postarii
                     var isFollowing = await db.Follows
                         .AnyAsync(f => f.FollowerId == currentUserId && f.FollowingId == post.UserId);
 
@@ -132,7 +124,7 @@ namespace SportsAPP.Controllers
                 }
             }
 
-            // Check if current user liked this post
+            // Verifica daca userul a dat like la postarea curenta
             if (currentUserId != null)
             {
                 ViewBag.HasLiked = post.Likes.Any(l => l.UserId == currentUserId);
@@ -167,7 +159,7 @@ namespace SportsAPP.Controllers
                     return View("New", post);
                 }
 
-                // Check content moderation
+                // Moderare continut
                 var contentToModerate = $"{post.Title} {post.Content}";
                 var moderationResult = await _moderationService.ModerateAsync(contentToModerate);
                 
